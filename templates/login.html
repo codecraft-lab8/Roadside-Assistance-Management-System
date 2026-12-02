@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RoadAssist | Login</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <h2>RoadAssist</h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/register">Register</a>
+        </div>
+    </nav>
+
+    <!-- Login Form -->
+    <div class="form-container">
+
+        <h1 style="text-align:center;">Welcome Back!</h1>
+
+        <p style="text-align:center; margin-bottom:25px;">
+            Login to your RoadAssist account
+        </p>
+
+        <form method="POST">
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" style="width:100%;">
+                Login
+            </button>
+
+        </form>
+
+        <p style="text-align:center; color:red;">
+            {{ message }}
+        </p>
+
+        <p style="text-align:center;">
+            Don't have an account?
+            <a href="/register">Register Here</a>
+        </p>
+
+        <p style="text-align:center; margin-top:15px;">
+            <a href="/">Back to Home</a>
+        </p>
+
+    </div>
+
+</body>
+</html>
+

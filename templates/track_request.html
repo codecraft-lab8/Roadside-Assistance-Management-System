@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadAssist | Track Request</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>RoadAssist</h2>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <section class="dashboard">
+
+        <h1>Track Your Assistance Requests</h1>
+        <p>Check the latest status of your roadside assistance requests.</p>
+
+        <div class="container" style="max-width:100%;">
+
+            {% if requests %}
+
+            <div style="overflow-x:auto;">
+                <table>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Problem</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                    {% for req in requests %}
+
+                    <tr>
+                        <td>{{ req[0] }}</td>
+                        <td>{{ req[1] }}</td>
+                        <td>{{ req[2] }}</td>
+                        <td>
+                            <span class="status">{{ req[3] }}</span>
+                        </td>
+                        <td>
+                            {% if req[3] == 'Pending' %}
+                            <a href="{{ url_for('cancel_request', request_id=req[0]) }}">
+                                <button>Cancel Request</button>
+                            </a>
+                            {% else %}
+                            Not Available
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+            </div>
+
+            {% else %}
+
+            <p>You have not submitted any assistance requests yet.</p>
+
+            {% endif %}
+
+            <p style="margin-top:20px;">
+                <a href="/dashboard">Back to Dashboard</a>
+            </p>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

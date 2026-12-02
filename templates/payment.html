@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadAssist | Payment</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>RoadAssist</h2>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="form-container">
+
+        <h1 style="text-align:center;">Payment Page</h1>
+
+        <p style="text-align:center; margin-bottom:25px;">
+            Complete payment for your roadside assistance service.
+        </p>
+
+        {% if requests %}
+
+        <form method="POST">
+
+            <label>Select Request:</label>
+            <select name="request_id" required>
+                {% for req in requests %}
+                <option value="{{ req[0] }}">
+                    Request ID: {{ req[0] }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Amount:</label>
+            <input type="number" name="amount"
+                   min="1" placeholder="Enter amount" required>
+
+            <label>Payment Method:</label>
+            <select name="payment_method" required>
+                <option value="Cash">Cash</option>
+                <option value="UPI Demo">UPI Demo</option>
+            </select>
+
+            <button type="submit" style="width:100%;">
+                Pay Now
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <p style="text-align:center;">
+            No accepted requests available for payment.
+        </p>
+
+        {% endif %}
+
+        <p style="text-align:center; margin-top:15px;">
+            <a href="/dashboard">Back to Dashboard</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

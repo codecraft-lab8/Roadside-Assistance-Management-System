@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadAssist | Success</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>RoadAssist</h2>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+    <div class="form-container" style="text-align:center;">
+
+        <h1 style="color:#087e8b;">Success!</h1>
+
+        <h2>{{ message }}</h2>
+
+        <p style="margin:20px 0;">
+            Thank you for using RoadAssist.
+        </p>
+
+        <a href="/dashboard" class="btn">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

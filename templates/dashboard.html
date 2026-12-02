@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RoadAssist | User Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <h2>RoadAssist</h2>
+
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </nav>
+
+    <!-- Dashboard Welcome -->
+    <section class="dashboard">
+
+        <h1>Welcome to RoadAssist!</h1>
+
+        <h2>Hello, {{ name }}!</h2>
+
+        <p>Manage your vehicles and roadside assistance requests from here.</p>
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard-grid">
+
+            <div class="card">
+                <h3>Add Vehicle</h3>
+                <p>Register your vehicle in the system.</p>
+                <a href="/add_vehicle" class="btn">Add Vehicle</a>
+            </div>
+
+            <div class="card">
+                <h3>Request Assistance</h3>
+                <p>Request help whenever your vehicle breaks down.</p>
+                <a href="/request_assistance" class="btn">Request Now</a>
+            </div>
+
+            <div class="card">
+                <h3>Track Request</h3>
+                <p>Check the current status of your requests.</p>
+                <a href="/track_request" class="btn">Track Now</a>
+            </div>
+
+            <div class="card">
+                <h3>Payment</h3>
+                <p>Manage your roadside assistance payments.</p>
+                <a href="/payment" class="btn">Make Payment</a>
+            </div>
+
+            <div class="card">
+                <h3>Feedback</h3>
+                <p>Share your experience with our service.</p>
+                <a href="/feedback" class="btn">Give Feedback</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer style="background:#102a43; padding:20px; text-align:center;">
+        <p style="color:white;">
+            © 2026 RoadAssist | All Rights Reserved
+        </p>
+    </footer>
+
+</body>
+</html>

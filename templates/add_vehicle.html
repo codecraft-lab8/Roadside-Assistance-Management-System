@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadAssist | Add Vehicle</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>RoadAssist</h2>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="form-container">
+
+        <h1 style="text-align:center;">Add Your Vehicle</h1>
+
+        <p style="text-align:center; margin-bottom:25px;">
+            Register your vehicle to request roadside assistance.
+        </p>
+
+        <form method="POST">
+
+            <label>Vehicle Number:</label>
+            <input type="text" name="vehicle_number"
+            placeholder="Enter vehicle number" required>
+
+            <label>Vehicle Type:</label>
+            <select name="vehicle_type" required>
+                <option value="">Select Vehicle</option>
+                <option value="Car">Car</option>
+                <option value="Bike">Bike</option>
+                <option value="Scooter">Scooter</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Model:</label>
+            <input type="text" name="model"
+            placeholder="Enter vehicle model" required>
+
+            <button type="submit" style="width:100%;">
+                Add Vehicle
+            </button>
+
+        </form>
+
+        <p style="text-align:center; margin-top:15px;">
+            {{ message }}
+        </p>
+
+        <p style="text-align:center; margin-top:15px;">
+            <a href="/dashboard">Back to Dashboard</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

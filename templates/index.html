@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RoadAssist | Home</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <h2>RoadAssist</h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/register">Register</a>
+            <a href="/login">Login</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <h1>Roadside Assistance Made Easy</h1>
+
+        <p>
+            Vehicle breakdown? Don't worry!
+            We are here to help you.
+            Get quick and reliable roadside assistance
+            whenever you need it.
+        </p>
+
+        <a href="/login" class="btn">
+            Request Assistance
+        </a>
+
+        <a href="/register" class="btn">
+            Get Started
+        </a>
+
+    </section>
+
+
+    <!-- Services -->
+    <section class="container">
+
+        <h2 style="text-align: center;">Our Services</h2>
+
+        <div class="card">
+            <h3>Vehicle Breakdown Support</h3>
+            <p>Get help whenever your vehicle breaks down.</p>
+        </div>
+
+        <div class="card">
+            <h3>Mechanic Assignment</h3>
+            <p>Get connected with an available mechanic.</p>
+        </div>
+
+        <div class="card">
+            <h3>Request Tracking</h3>
+            <p>Track your roadside assistance request easily.</p>
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer style="background-color: #102a43; padding: 20px; text-align: center;">
+
+        <p style="color: white;">
+            © 2026 RoadAssist | All Rights Reserved
+        </p>
+
+    </footer>
+
+</body>
+</html>

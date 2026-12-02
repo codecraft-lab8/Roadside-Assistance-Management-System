@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RoadAssist | Admin Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <h2>RoadAssist Admin</h2>
+
+        <div>
+            <a href="/admin">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Admin Content -->
+    <section class="dashboard">
+
+        <h1>Admin Dashboard</h1>
+
+        <p>Manage roadside assistance requests and assign mechanics.</p>
+
+        <div class="container" style="max-width:100%;">
+
+            <h2>All Assistance Requests</h2>
+
+            {% if requests %}
+
+            <div style="overflow-x:auto;">
+
+                <table>
+
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Problem</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Assign Mechanic</th>
+                    </tr>
+
+                    {% for req in requests %}
+
+                    <tr>
+
+                        <td>{{ req[0] }}</td>
+                        <td>{{ req[1] }}</td>
+                        <td>{{ req[2] }}</td>
+                        <td>
+                            <span class="status">{{ req[3] }}</span>
+                        </td>
+
+                        <td>
+
+                            {% if req[3] == 'Pending' %}
+
+                            <form action="/assign_mechanic/{{ req[0] }}" method="POST">
+
+                                <select name="mechanic_id" required>
+
+                                    {% for mechanic in mechanics %}
+
+                                    <option value="{{ mechanic[0] }}">
+                                        {{ mechanic[1] }}
+                                    </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                                <button type="submit">Assign</button>
+
+                            </form>
+
+                            {% else %}
+
+                            <span>Not Available</span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <p>No assistance requests available.</p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <footer style="background:#102a43; padding:20px; text-align:center;">
+        <p style="color:white;">
+            © 2026 RoadAssist | Admin Panel
+        </p>
+    </footer>
+
+</body>
+</html>
+

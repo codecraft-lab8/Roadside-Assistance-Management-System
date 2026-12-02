@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadAssist | Request Assistance</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>RoadAssist</h2>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="form-container">
+
+        <h1 style="text-align:center;">Request Roadside Assistance</h1>
+
+        <p style="text-align:center; margin-bottom:25px;">
+            Tell us about your vehicle problem. We will help you.
+        </p>
+
+        {% if vehicles %}
+
+        <form method="POST">
+
+            <label>Select Your Vehicle:</label>
+            <select name="vehicle_id" required>
+                {% for vehicle in vehicles %}
+                <option value="{{ vehicle[0] }}">
+                    {{ vehicle[2] }} - {{ vehicle[3] }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Vehicle Problem:</label>
+            <select name="problem" required>
+                <option value="">Select Problem</option>
+                <option value="Flat Tyre">Flat Tyre</option>
+                <option value="Battery Problem">Battery Problem</option>
+                <option value="Fuel Shortage">Fuel Shortage</option>
+                <option value="Engine Breakdown">Engine Breakdown</option>
+                <option value="Towing Service">Towing Service</option>
+            </select>
+
+            <label>Your Location:</label>
+            <input type="text" name="location"
+                   placeholder="Enter your location" required>
+
+            <button type="submit" style="width:100%;">
+                Submit Request
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <p style="text-align:center;">
+            Please add a vehicle before requesting assistance.
+        </p>
+
+        <a href="/add_vehicle" class="btn">Add Vehicle</a>
+
+        {% endif %}
+
+        <p style="text-align:center; margin-top:15px;">
+            {{ message }}
+        </p>
+
+        <p style="text-align:center; margin-top:15px;">
+            <a href="/dashboard">Back to Dashboard</a>
+        </p>
+
+    </div>
+
+</body>
+</html>
