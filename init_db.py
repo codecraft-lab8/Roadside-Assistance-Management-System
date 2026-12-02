@@ -81,7 +81,14 @@ CREATE TABLE IF NOT EXISTS feedback (
     FOREIGN KEY (request_id) REFERENCES assistance_requests(request_id)
 )
 """)
-
+# Add Demo Mechanics
+cursor.execute("""
+INSERT INTO mechanics (name, phone, availability)
+VALUES
+('Rahul Sharma', '9000000001', 'Available'),
+('Amit Das', '9000000002', 'Available'),
+('Suman Roy', '9000000003', 'Available')
+""")
 # Save changes
 conn.commit()
 
