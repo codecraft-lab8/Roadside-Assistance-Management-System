@@ -533,6 +533,7 @@ def payment():
 
     return render_template("payment.html", requests=requests)
 # Feedback
+
 # Feedback
 @app.route("/feedback", methods=["GET", "POST"])
 def feedback():
@@ -585,7 +586,10 @@ def feedback():
         conn.commit()
         conn.close()
 
-        return "Feedback Submitted Successfully!"
+        return render_template(
+            "success.html",
+            message="Feedback Submitted Successfully!"
+        )
 
     cursor.execute("""
         SELECT request_id
@@ -601,7 +605,7 @@ def feedback():
     requests = cursor.fetchall()
     conn.close()
 
-    return render_template("success.html", message="Feedback Submitted Successfully!")
+    return render_template("feedback.html", requests=requests)
 
 # Logout
 @app.route("/logout")
